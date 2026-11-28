@@ -8,23 +8,36 @@ chat and a one-line band above the prompt.
 
 ## What it shows
 
-- **Context window**: tokens used out of the window, as a meter, plus the
-  largest categories (messages, system prompt, tools, free space) the way
-  `/context` breaks them down.
-- **Subscription limits**: the five-hour and seven-day windows in percent, with
-  the time until each resets. They appear after the first model response.
-- **Speed**: output tokens per second for the last model step, the average over
-  the last ten steps, and a sparkline. The figure is approximate: a step's time
-  includes the wait for its first token.
-- **This session**: input tokens (cache read, cache write, new), output tokens,
-  model steps, and the cost at API prices. On a subscription that cost is a
-  reference figure, not a charge.
-- **Project**: totals per working folder across sessions, with one row per day
-  for the last week. They are kept in the mod's own store on your machine.
+The pane is titled **Квота и расход** and has two tabs.
 
-The band above the prompt reads like `Контекст 42% · 5ч 18% · 7д 9% · 61 ток/с`,
-with buttons to open the pane or hide the band. The `/usage-stats` command opens
-the pane and prints the same line.
+**Обзор (overview)**
+
+- **Subscription limits**: a table with the five-hour and weekly windows in
+  percent, colored green, orange or red as they fill, with the time until each
+  resets. They appear after the first model response.
+- **Context window**: tokens used out of the window, as a meter, plus the
+  largest categories the way `/context` breaks them down.
+- **Current chat**: tiles for the model, average speed, cache hit rate and
+  time to first token over the last ten requests, with the session's cost
+  estimate under them.
+- **Project**: totals per working folder across sessions, switchable between
+  today and the last seven days: requests with their success rate, total
+  tokens, cost estimate and average time to first token, with the date range
+  and the number of sessions.
+
+**Запросы (requests)**: the last 30 model requests with time, model, input,
+output, tokens per second and time to first token. Failed requests are red,
+subagent requests are marked with `↳`.
+
+Speed is output tokens per second counted from the first token, so the wait
+for the first token does not lower it. Costs are estimates at API prices; on a
+subscription they are a reference figure, not a charge. Project totals are kept
+in the mod's own store on your machine.
+
+The band above the prompt reads like
+`● 5 ч 66% · Неделя 73% · ↗ 61 tok/s · Кэш 92% · Контекст 42%`, with buttons
+to open the pane or hide the band. The `/usage-stats` command opens the pane
+and prints the same line.
 
 ## Install
 

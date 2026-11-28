@@ -19,9 +19,31 @@ export type TokenTotals = {
   steps: number
 }
 
-export type SpeedSample = { at: number; outputTokens: number; ms: number; model: string }
+/** One model request: its tokens, how long it took and how long until its first piece. */
+export type RequestRecord = {
+  at: number
+  model: string
+  input: number
+  output: number
+  cacheRead: number
+  cacheWrite: number
+  ms: number
+  ttftMs: number | null
+  isOk: boolean
+  isSubagent: boolean
+}
 
-export type DayTotals = { date: string; input: number; output: number; steps: number }
+export type DayTotals = {
+  date: string
+  input: number
+  output: number
+  steps: number
+  errors: number
+  cacheRead: number
+  ttftMsSum: number
+  ttftCount: number
+  costUsd: number
+}
 
 export type ProjectTotals = TokenTotals & {
   cwd: string
@@ -30,16 +52,22 @@ export type ProjectTotals = TokenTotals & {
   days: DayTotals[]
 }
 
+export type PaneTab = 'overview' | 'requests'
+export type Period = 'today' | 'week'
+
 declare module 'claude-code' {
   interface PluginState {
     'usage-dashboard': {
       snapshot: Shaped<Snapshot | null>
       breakdown: Shaped<CategoryReading[]>
       session: Shaped<TokenTotals>
-      speed: Shaped<SpeedSample[]>
+      requests: Shaped<RequestRecord[]>
       project: Shaped<ProjectTotals | null>
+      lastCostUsd: number | null
       isCounted: boolean
       isBandHidden: boolean
+      tab: PaneTab
+      period: Period
     }
   }
 }
