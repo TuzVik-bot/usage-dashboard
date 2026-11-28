@@ -1,0 +1,10 @@
+{
+  "name": "usage-dashboard",
+  "version": "0.1.0",
+  "description": "Pane and band with context window, subscription limits, token speed and per-project totals",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "TuzVik-bot"
+  },
+  "license": "MIT"
+}

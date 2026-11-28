@@ -1,0 +1,5 @@
+{
+  "name": "usage-dashboard",
+  "owner": { "name": "TuzVik-bot" },
+  "plugins": [{ "name": "usage-dashboard", "source": "./" }]
+}
